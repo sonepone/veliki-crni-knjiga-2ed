@@ -15,20 +15,63 @@ section {
   margin: 3rem auto;
   padding: 2rem;
   background-color: #ece8ef;
-  border: 1px solid #1f1e20;
+  /* border: 1px solid #1f1e20; */
   border-radius: 6px;
+
+  position: fixed;
+  top: 16px;
+  right: 16px;
+
+
 }
 
 form {
   display: flex;
+  flex-direction: column;
+  /* align-items: flex-start; */
+  gap: 4px;
+}
+form {
+  /* position: fixed;
+  top: 16px;
+  right: 16px; */
+
+  display: flex;
+  align-items: center;
+  /* border: 1px solid #1f1e20; */
+}
+
+.error {
+  margin: 0;
+  color: #ab2c67;
+}
+
+/* 09:26 form {
+  display: flex;
   gap: 0.5rem;
   justify-content: center;
   align-items: center;
-}
+} */
+
+/* form {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  display: flex;
+  align-items: center;
+} */
+
+
 
 label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   font-weight: bold;
 }
+/* label {
+  font-weight: bold;
+} */
 
 input {
   min-width: 15rem;
