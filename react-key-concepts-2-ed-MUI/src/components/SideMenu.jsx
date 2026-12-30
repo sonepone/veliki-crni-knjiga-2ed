@@ -1,5 +1,5 @@
 
-import { useState } from 'react';
+import { useState, Fragment } from 'react';
 
 import {
   Drawer,
@@ -24,6 +24,22 @@ function SideMenu() {
 
   const [openChapter, setOpenChapter] = useState(null);
 
+const sideMenuItems = 
+[
+   {chapterId: 5, chapterTitle: "Chapter 5",
+     children: [ { id: 1, menuItemNavigTo: "/chapter5/rendering-lists"    , menuItemText : "Rendering Lists" },
+                 { id: 2, menuItemNavigTo: "/chapter5/conditional-content", menuItemText : "Conditional Content" }
+               ]
+   }, 
+   {chapterId: 6, chapterTitle: "Chapter 6",
+     children: [ { id: 3, menuItemNavigTo: "/chapter6/example1"    , menuItemText : "Example 1" },
+                 
+               ]
+   }
+];
+
+
+
   const handleChapterClick = (chapter) => {
     setOpenChapter(
       openChapter === chapter ? null : chapter
@@ -45,8 +61,8 @@ function SideMenu() {
       <Toolbar>
         <ListItemText
           primary="React Learning"
-          primaryTypographyProps={{
-            fontWeight: 'bold'
+          slotProps={{
+            primary: { sx: {fontWeight: 'bold'}}
           }}
         />
       </Toolbar>
@@ -55,71 +71,46 @@ function SideMenu() {
 
       <List>
 
-        {/* Chapter 5 */}
-        <ListItemButton
-          onClick={() => handleChapterClick(5)}
-        >
-          <ListItemText primary="Chapter 5" />
+        {sideMenuItems.map( menuItem => {
+             let jsx_element = <Fragment key={menuItem.chapterId}>
+                {/* Chapter 5 */}
+                <ListItemButton
+                  onClick={() => handleChapterClick(menuItem.chapterId)}
+                >
+                  <ListItemText primary={menuItem.chapterTitle} />
 
-          {openChapter === 5
-            ? <ExpandLess />
-            : <ExpandMore />
-          }
-        </ListItemButton>
+                  {openChapter === menuItem.chapterId
+                    ? <ExpandLess />
+                    : <ExpandMore />
+                  }
+                </ListItemButton>
 
-        <Collapse
-          in={openChapter === 5}
-          timeout="auto"
-          unmountOnExit
-        >
-          <List component="div" disablePadding>
+                <Collapse
+                  in={openChapter === menuItem.chapterId}
+                  timeout="auto"
+                  unmountOnExit
+                >
+                  <List component="div" disablePadding>
+                    {menuItem.children.map(  leafItem => {
+                                     return <Fragment key={leafItem.id}>
+                                        <ListItemButton
+                                          component={NavLink}
+                                          to={leafItem.menuItemNavigTo}
+                                          sx={{ pl: 4 }}
+                                        >
+                                          <ListItemText primary={leafItem.menuItemText} />
+                                        </ListItemButton>                                     
+                                     
+                                     </Fragment>;
+                                           }    )}
+                  </List>
+                </Collapse>
+             
+             </Fragment>;
+            
+             return jsx_element;
 
-            <ListItemButton
-              component={NavLink}
-              to="/chapter5/rendering-lists"
-              sx={{ pl: 4 }}
-            >
-              <ListItemText primary="Rendering Lists" />
-            </ListItemButton>
-
-            <ListItemButton
-              component={NavLink}
-              to="/chapter5/conditional-content"
-              sx={{ pl: 4 }}
-            >
-              <ListItemText primary="Conditional Content" />
-            </ListItemButton>
-
-          </List>
-        </Collapse>
-
-        {/* Chapter 6 */}
-        <ListItemButton
-          onClick={() => handleChapterClick(6)}
-        >
-          <ListItemText primary="Chapter 6" />
-
-          {openChapter === 6
-            ? <ExpandLess />
-            : <ExpandMore />
-          }
-        </ListItemButton>
-
-        <Collapse
-          in={openChapter === 6}
-          timeout="auto"
-          unmountOnExit
-        >
-          <List component="div" disablePadding>
-            <ListItemButton
-              component={NavLink}
-              to="/chapter6/example1"
-              sx={{ pl: 4 }}
-            >
-              <ListItemText primary="Example 1" />
-            </ListItemButton>
-          </List>
-        </Collapse>
+        })}
 
       </List>
     </Drawer>
