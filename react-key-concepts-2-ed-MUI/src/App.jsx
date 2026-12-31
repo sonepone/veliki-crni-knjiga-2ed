@@ -7,7 +7,7 @@ import {
 import Layout from './components/Layout';
 
 import RenderingLists from './pages/Chapter5/RenderingLists';
-import ConditionalContent from './pages/Chapter5/ConditionalContent';
+import ConditionalContent from './pages/Chapter5/ConditionalContent_new';
 import Chapter5BookPractice1 from './pages/Chapter5/BookPractice1';
 import Chapter5BookPractice2 from './pages/Chapter5/BookPractice2';
 

@@ -32,7 +32,7 @@ console.log(`ConditionalContent: email = [${email}]; emailValid = [${emailValid}
    const jsx_code = <>
       <Box component="section" sx={{p: 2, border: '1px dashed grey', display: 'flex' , gap: 2}} >
           <Box component="div"  >
-            <TextField type='email' label='Email' variant='outlined' fullWidth
+            <TextField  type='email' label='Email' variant='outlined' fullWidth
                onChange={handleChange}></TextField>
             <Button variant='contained' onClick={onClick}>Contained</Button>
           </Box>
