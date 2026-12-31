@@ -27,8 +27,10 @@ function SideMenu() {
 const sideMenuItems = 
 [
    {chapterId: 5, chapterTitle: "Chapter 5",
-     children: [ { id: 1, menuItemNavigTo: "/chapter5/rendering-lists"    , menuItemText : "Rendering Lists" },
-                 { id: 2, menuItemNavigTo: "/chapter5/conditional-content", menuItemText : "Conditional Content" }
+     children: [ { id: 0,   menuItemNavigTo: "/chapter5/book-practice-1"    , menuItemText : "Book Practice 1" },
+                 { id: 0.1, menuItemNavigTo: "/chapter5/book-practice-2"    , menuItemText : "Book Practice 2" },
+                 { id: 1,   menuItemNavigTo: "/chapter5/rendering-lists"    , menuItemText : "Rendering Lists" },
+                 { id: 2,   menuItemNavigTo: "/chapter5/conditional-content", menuItemText : "Conditional Content" }
                ]
    }, 
    {chapterId: 6, chapterTitle: "Chapter 6",
